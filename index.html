@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rithik Rayala — Cloud Engineer</title>
+<style>
+  :root {
+    --bg: #0b0f14;
+    --panel: #121821;
+    --border: #23303f;
+    --text: #e8edf3;
+    --muted: #8fa1b3;
+    --accent: #4fd1c5;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    line-height: 1.6;
+  }
+  .wrap { max-width: 860px; margin: 0 auto; padding: 64px 24px 96px; }
+  header { margin-bottom: 56px; }
+  h1 { font-size: 2.4rem; letter-spacing: -0.02em; }
+  .role { color: var(--accent); font-size: 1.1rem; margin-top: 6px; font-weight: 500; }
+  .links { margin-top: 20px; display: flex; gap: 18px; flex-wrap: wrap; }
+  .links a {
+    color: var(--muted);
+    text-decoration: none;
+    border: 1px solid var(--border);
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    transition: all 0.15s ease;
+  }
+  .links a:hover { color: var(--accent); border-color: var(--accent); }
+  section { margin-bottom: 48px; }
+  h2 {
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--muted);
+    margin-bottom: 20px;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 10px;
+  }
+  p.summary { color: var(--muted); max-width: 640px; }
+  .card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 24px;
+    margin-bottom: 18px;
+  }
+  .card h3 { font-size: 1.15rem; margin-bottom: 6px; }
+  .card .stack { color: var(--accent); font-size: 0.85rem; margin-bottom: 12px; font-family: monospace; }
+  .card ul { margin-left: 20px; color: var(--muted); }
+  .card li { margin-bottom: 6px; }
+  .card .actions { margin-top: 14px; }
+  .card .actions a {
+    color: var(--text);
+    text-decoration: none;
+    font-size: 0.85rem;
+    border-bottom: 1px solid var(--accent);
+    padding-bottom: 2px;
+  }
+  .metrics { display: flex; gap: 28px; margin-top: 14px; flex-wrap: wrap; }
+  .metric { }
+  .metric .num { color: var(--accent); font-size: 1.3rem; font-weight: 600; }
+  .metric .label { color: var(--muted); font-size: 0.78rem; }
+  footer { color: var(--muted); font-size: 0.85rem; text-align: center; margin-top: 60px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <h1>Rithik Rayala</h1>
+    <div class="role">Cloud Engineer — AWS · Infrastructure as Code · DevOps</div>
+    <div class="links">
+      <a href="mailto:rayalarithik53@gmail.com">Email</a>
+      <a href="https://www.linkedin.com/in/rithik-rayala-a6b8701b1/" target="_blank">LinkedIn</a>
+      <a href="https://github.com/rrayala2-eng" target="_blank">GitHub</a>
+    </div>
+  </header>
+
+  <section>
+    <h2>Summary</h2>
+    <p class="summary">
+      Cloud engineer with 2+ years building and operating AWS infrastructure
+      across compute, storage, networking, and identity. Hands-on with
+      CloudFormation, CI/CD, containers, and CloudWatch-based monitoring —
+      with a focus on infrastructure that recovers itself and governs its
+      own security posture.
+    </p>
+  </section>
+
+  <section>
+    <h2>Projects</h2>
+
+    <div class="card">
+      <h3>Self-Healing Multi-AZ Web Infrastructure</h3>
+      <div class="stack">CloudFormation · AWS (VPC, ALB, ASG, Lambda, CloudWatch, SNS) · GitHub Actions · Python</div>
+      <ul>
+        <li>Multi-AZ VPC, Application Load Balancer, and Auto Scaling Group deployed entirely as code across three dependency-ordered CloudFormation stacks.</li>
+        <li>CloudWatch alarm on unhealthy target count triggers a Lambda function that automatically starts an instance refresh — no human intervention required.</li>
+        <li>GitHub Actions pipeline lints and validates every template before deploying to AWS on push.</li>
+      </ul>
+      <div class="metrics">
+        <div class="metric"><div class="num">12 min → 3m 40s</div><div class="label">time to recover an unhealthy host</div></div>
+        <div class="metric"><div class="num">0</div><div class="label">manual actions required</div></div>
+      </div>
+      <div class="actions"><a href="https://github.com/rrayala2-eng/self-healing-aws-infra" target="_blank">View on GitHub →</a></div>
+    </div>
+
+    <div class="card">
+      <h3>Automated IAM Least-Privilege Auditor</h3>
+      <div class="stack">Python (boto3) · AWS Lambda · EventBridge · SNS · IAM · CloudFormation</div>
+      <ul>
+        <li>Daily-scheduled Lambda scans every managed and inline IAM policy in the account for wildcard actions paired with wildcard resources.</li>
+        <li>Read-only design — flags risk without ever modifying a policy — and emails findings automatically via SNS.</li>
+        <li>Correctly flagged all 6 intentionally over-permissive test policies in an 8-second scan.</li>
+      </ul>
+      <div class="metrics">
+        <div class="metric"><div class="num">35 min → 8 sec</div><div class="label">time to review 40 IAM policies</div></div>
+        <div class="metric"><div class="num">daily</div><div class="label">automatic recurrence vs. one-off</div></div>
+      </div>
+      <div class="actions"><a href="https://github.com/rrayala2-eng/iam-least-privilege-auditor" target="_blank">View on GitHub →</a></div>
+    </div>
+
+  </section>
+
+  <section>
+    <h2>Experience</h2>
+    <div class="card">
+      <h3>Software Engineer — VotersAI</h3>
+      <div class="stack">Apr 2026 – Present</div>
+      <ul>
+        <li>Designed and deployed AWS infrastructure spanning compute, storage, networking, and identity with a private/public-subnet VPC and IAM-governed access.</li>
+        <li>Authored CloudFormation templates for reproducible, Git-promoted infrastructure across environments.</li>
+        <li>Containerized services on Amazon ECS with SQS/EventBridge pipelines under CI/CD.</li>
+      </ul>
+    </div>
+  </section>
+
+  <footer>Built and hosted on GitHub Pages · Last updated 2026</footer>
+
+</div>
+</body>
+</html>
